@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Color Prediction</title>
+
+<style>
+body {
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    font-family: Arial;
+}
+
+h1 {
+    margin-top: 20px;
+    color: #38bdf8;
+}
+
+.balance {
+    font-size: 20px;
+    margin: 10px;
+}
+
+.buttons button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.red { background: red; }
+.green { background: green; }
+.blue { background: blue; }
+
+#result {
+    margin-top: 20px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.history {
+    margin-top: 20px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🎯 Color Prediction Pro</h1>
+
+<div class="balance">💰 Balance: ₹<span id="balance">100</span></div>
+
+<input type="number" id="bet" placeholder="Enter Bet Amount">
+
+<div class="buttons">
+    <button class="red" onclick="play('RED')">RED</button>
+    <button class="green" onclick="play('GREEN')">GREEN</button>
+    <button class="blue" onclick="play('BLUE')">BLUE</button>
+</div>
+
+<div id="result">Result will appear here</div>
+
+<div class="history">
+    <h3>📜 History</h3>
+    <ul id="historyList"></ul>
+</div>
+
+<script>
+let balance = 100;
+
+function play(choice) {
+    let bet = parseInt(document.getElementById("bet").value);
+
+    if (!bet || bet <= 0) {
+        alert("Enter valid bet amount");
+        return;
+    }
+
+    if (bet > balance) {
+        alert("Not enough balance");
+        return;
+    }
+
+    let colors = ["RED", "GREEN", "BLUE"];
+    let result = colors[Math.floor(Math.random() * 3)];
+
+    let resultText = document.getElementById("result");
+
+    if (choice === result) {
+        balance += bet;
+        resultText.innerHTML = "🎉 You WIN! Result: " + result;
+        resultText.style.color = "lime";
+    } else {
+        balance -= bet;
+        resultText.innerHTML = "😢 You LOSE! Result: " + result;
+        resultText.style.color = "red";
+    }
+
+    document.getElementById("balance").innerText = balance;
+
+    let li = document.createElement("li");
+    li.innerText = Bet: ₹${bet} | Your: ${choice} | Result: ${result};
+    document.getElementById("historyList").appendChild(li);
+}
+</script>
+
+</body>
+</html>
